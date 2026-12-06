@@ -1,12 +1,12 @@
 # ADR-0002: Catalog Runtime And Data Access
 
-- Status: Accepted
+- Status: Accepted; catalog scope amended by ADR-0004
 - Date: 2026-10-08
 - Review trigger: Before installing database dependencies, adding migrations, or implementing catalog routes and pages.
 
 ## Context
 
-At the time of this decision, the repository contained a Next.js App Router application with a static placeholder page, but no API, database connection, migrations, or configured test runner. The foundation spec is Draft and requires architecture decisions before product work. The project documentation described separate web/API/shared package boundaries, while the foundation spec left a single deployment versus separate packages open. The developer selected PostgreSQL with Prisma, one Next.js deployment for REST endpoints, and Docker Compose for local PostgreSQL. The first product surface is a public single-vendor catalog listing and detail pages.
+At the time of this decision, the repository contained a Next.js App Router application with a static placeholder page, but no API, database connection, migrations, or configured test runner. The foundation spec is Draft and requires architecture decisions before product work. The project documentation described separate web/API/shared package boundaries, while the foundation spec left a single deployment versus separate packages open. The developer selected PostgreSQL with Prisma, one Next.js deployment for REST endpoints, and Docker Compose for local PostgreSQL. The initial single-vendor catalog scope described here is amended for public product listings by ADR-0004; the runtime and data-access decisions remain active.
 
 ## Problem
 
@@ -35,9 +35,9 @@ Adopt Option A for the first catalog slice:
 - Use PostgreSQL as the primary database and Prisma for schema access and reviewed migrations.
 - Use Docker Compose to provide PostgreSQL locally. This does not choose a production database host or deployment platform.
 - Keep logical boundaries in the existing application rather than creating separate workspace packages before a real reuse or deployment need exists.
-- Keep public catalog reads unauthenticated, but enforce publication visibility and input validation on the server.
+- Keep public catalog reads unauthenticated, but enforce publication visibility and input validation on the server. ADR-0004 defines the listing visibility rule and multi-store scope for the public products listing.
 
-This ADR does not decide the catalog schema, product fields, publication lifecycle, money/image representation, API DTO/error semantics, validation library, test runner, authentication, or production deployment. Resolve catalog-specific behavior in an approved feature spec and any necessary focused ADRs before implementation.
+This ADR does not decide the catalog schema, product fields, publication lifecycle, money/image representation, API DTO/error semantics, validation library, test runner, authentication, or production deployment. Catalog listing scope and visibility are decided in ADR-0004 and the approved `specs/01-catalog.md`.
 
 ## Consequences
 
@@ -58,6 +58,7 @@ This ADR does not decide the catalog schema, product fields, publication lifecyc
 ## Related Specifications And Decisions
 
 - `specs/00-project-foundation.md`
-- `specs/01-catalog.md` (currently absent from the worktree; do not implement catalog behavior until an approved feature specification exists)
+- `specs/01-catalog.md`
+- `decisions/0004-public-catalog-scope.md`
 - `decisions/0001-adr-process.md`
 - `docs/architecture.md` (reconcile its separate-package direction after this ADR is accepted)
