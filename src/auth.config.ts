@@ -9,7 +9,9 @@ export const authConfig = {
       const isLoggedIn = !!auth?.user;
       const isOnDashboard = nextUrl.pathname.startsWith('/dashboard');
       const isOnUsers = nextUrl.pathname.startsWith('/users');
-      if (isOnDashboard || isOnUsers) {
+      const isOnProducts = nextUrl.pathname.startsWith('/products');
+
+      if (isOnDashboard || isOnUsers || isOnProducts) {
         if (isLoggedIn) return true;
         return false; // Redirect unauthenticated users to login page
       } else if (isLoggedIn) {
