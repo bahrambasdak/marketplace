@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState, type KeyboardEvent } from "react";
+import React, { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import Link from "next/link";
 import { LogOut, Menu, Store, X } from "lucide-react";
 import { usePathname } from "next/navigation";
@@ -30,6 +30,10 @@ export function GlobalNavigation({ placement }: GlobalNavigationProps) {
   const pathname = usePathname();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const mobileMenuToggleRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    setIsMobileMenuOpen(false);
+  }, [pathname]);
 
   if (placement === "desktop") {
     return (
