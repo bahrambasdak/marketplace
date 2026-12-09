@@ -125,6 +125,14 @@ export function AddProductForm({
               : "Create a category before you can add a product."}
           </AlertDescription>
         </Alert>
+        {stores.length === 0 ? (
+          <Link
+            className="mt-4 inline-flex h-9 items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-xs"
+            href="/dashboard/stores/new"
+          >
+            Create a store
+          </Link>
+        ) : null}
       </div>
     );
   }
