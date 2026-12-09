@@ -32,7 +32,14 @@ export default async function DashboardPage() {
           href="/dashboard/products/new"
         >
           <Plus className="size-4" aria-hidden="true" />
-          Add product
+          Add new product
+        </Link>
+        <Link
+          className="inline-flex h-9 items-center justify-center gap-2 rounded-md border bg-background px-4 py-2 text-sm font-medium shadow-xs"
+          href="/dashboard/stores/new"
+        >
+          <Plus className="size-4" aria-hidden="true" />
+          Add new store
         </Link>
         <Link
           className="inline-flex h-9 items-center justify-center rounded-md border bg-background px-4 py-2 text-sm font-medium shadow-xs"
