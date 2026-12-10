@@ -39,8 +39,8 @@ export function GlobalNavigation({ placement }: GlobalNavigationProps) {
     return (
       <>
         <nav aria-label="Primary navigation">
-          {navigationLinks.map(({ id, label, href, icon: Icon }) => {
-            const isActive = isNavigationLinkActive(pathname, href);
+          {navigationLinks.map(({ id, label, href, icon: Icon, exact }) => {
+            const isActive = isNavigationLinkActive(pathname, href, exact);
 
             return (
               <Link
@@ -104,8 +104,8 @@ export function GlobalNavigation({ placement }: GlobalNavigationProps) {
           <span>marketplace</span>
         </Link>
         <nav aria-label="Mobile primary navigation">
-          {navigationLinks.map(({ id, label, href, icon: Icon }) => {
-            const isActive = isNavigationLinkActive(pathname, href);
+          {navigationLinks.map(({ id, label, href, icon: Icon, exact }) => {
+            const isActive = isNavigationLinkActive(pathname, href, exact);
 
             return (
               <Link
