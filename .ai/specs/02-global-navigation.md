@@ -9,6 +9,17 @@
 
 Provide a consistent global navigation experience across the application, with links defined centrally and rendered appropriately for the current route and viewport.
 
+## Approved Scope Clarification: Dashboard Sidebar Links
+
+The shared desktop sidebar and mobile navigation include Dashboard
+(`/dashboard`), Add product (`/dashboard/products/new`), and Add store
+(`/dashboard/stores/new`) links on public and dashboard routes. These links
+remain in the same central navigation definition. Dashboard is active only on
+its exact route so nested dashboard pages identify their own active destination.
+The destination pages continue to enforce access server-side. This approval is
+limited to these routes and does not approve role-based or runtime-generated
+navigation.
+
 ## User Problem
 
 Visitors need predictable ways to move between the application’s main destinations. Navigation should remain consistent across pages and should not require maintaining separate desktop and mobile link lists.
