@@ -5,7 +5,7 @@ import { auth } from "@/src/auth";
 import { Button } from "@/components/ui/button";
 import { signOutAction } from "@/src/features/auth/actions";
 import Link from "next/link";
-import { Plus } from "lucide-react";
+import { PackageSearch, Plus } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Dashboard | Marketplace",
@@ -46,6 +46,13 @@ export default async function DashboardPage() {
           href="/dashboard/categories"
         >
           Manage categories
+        </Link>
+        <Link
+          className="inline-flex h-9 items-center justify-center gap-2 rounded-md border bg-background px-4 py-2 text-sm font-medium shadow-xs"
+          href="/dashboard/inventory"
+        >
+          <PackageSearch className="size-4" aria-hidden="true" />
+          Manage inventory
         </Link>
         <form action={signOutAction}>
           <Button type="submit" variant="outline">
