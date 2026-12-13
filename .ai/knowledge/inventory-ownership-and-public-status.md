@@ -1,0 +1,16 @@
+# Inventory Ownership And Public Status
+
+- Date: 2026-12-13
+- Related: [inventory management specification](../specs/06-inventory-management.md), [public listing scope](../decisions/0004-public-catalog-scope.md)
+
+Inventory editing is only the update of `Listing.stock` and `Listing.isActive`.
+The route and mutation must both derive the current owner from the
+authenticated session. The route filters listings through `Store.ownerId`, and
+the mutation rechecks that relationship before updating a listing.
+
+`Listing.isActive` remains the public visibility switch. An inactive listing is
+excluded from `/products`; an active listing remains visible even when
+`stock` is zero and is presented as sold out.
+
+**Practical takeaway:** inventory ownership is server-side authorization, while
+stock and active status are separate data values with different UI meanings.
