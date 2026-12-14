@@ -190,6 +190,7 @@ Log inventory mutation failures with a safe listing/update context. Never log su
 
 - `pnpm exec tsc --noEmit`: passed.
 - `pnpm exec eslint src/features/inventory src/app/dashboard/inventory src/app/dashboard/page.tsx`: passed.
+- `pnpm exec eslint src/features/inventory src/app/dashboard/inventory`: passed after inventory UI hardening.
 - `pnpm prisma:validate`: passed; no schema migration was needed.
 - `pnpm build`: passed; `/dashboard/inventory` was generated as a dynamic route.
 - Production route smoke test: unauthenticated `/dashboard/inventory` returned `307` and redirected to `/sign-in`.
