@@ -30,14 +30,23 @@ export function InventoryList({ listings }: InventoryListProps) {
     setFeedback(null);
     setSubmittingId(listingId);
 
-    const result = await updateInventory(formData);
+    try {
+      const result = await updateInventory(formData);
 
-    setSubmittingId(null);
-    setFeedback({
-      kind: result.ok ? "success" : "error",
-      listingId,
-      message: result.ok ? "Inventory updated." : result.error,
-    });
+      setFeedback({
+        kind: result.ok ? "success" : "error",
+        listingId,
+        message: result.ok ? "Inventory updated." : result.error,
+      });
+    } catch {
+      setFeedback({
+        kind: "error",
+        listingId,
+        message: "Inventory could not be updated. Please try again.",
+      });
+    } finally {
+      setSubmittingId(null);
+    }
   }
 
   if (listings.length === 0) {
@@ -68,6 +77,13 @@ export function InventoryList({ listings }: InventoryListProps) {
             <h2 className="text-lg font-semibold">{listing.title}</h2>
             <p className="text-sm text-muted-foreground">
               {listing.variantTitle}
+            </p>
+            <p className="mt-2 text-sm font-medium">
+              {listing.isActive
+                ? listing.stock > 0
+                  ? "Public · In stock"
+                  : "Public · Sold out"
+                : "Inactive"}
             </p>
           </header>
 
@@ -110,20 +126,27 @@ export function InventoryList({ listings }: InventoryListProps) {
               />
               Publicly active
             </label>
-            <Button
-              className="self-end"
-              type="submit"
-              disabled={submittingId === listing.id}
-            >
-              {submittingId === listing.id ? (
-                <>
-                  <LoaderCircle className="animate-spin" aria-hidden="true" />
-                  Saving...
-                </>
-              ) : (
-                "Save"
-              )}
-            </Button>
+            <div className="flex flex-wrap items-end gap-2">
+              <Link
+                className="inline-flex h-9 items-center justify-center rounded-md border bg-background px-4 py-2 text-sm font-medium shadow-xs"
+                href="/dashboard"
+              >
+                Cancel
+              </Link>
+              <Button
+                type="submit"
+                disabled={submittingId === listing.id}
+              >
+                {submittingId === listing.id ? (
+                  <>
+                    <LoaderCircle className="animate-spin" aria-hidden="true" />
+                    Saving...
+                  </>
+                ) : (
+                  "Save"
+                )}
+              </Button>
+            </div>
           </form>
         </article>
       ))}
