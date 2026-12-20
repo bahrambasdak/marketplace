@@ -153,10 +153,15 @@ record.
 
 - `pnpm exec tsc --noEmit`: passed.
 - `pnpm exec eslint src`: passed.
+- `pnpm exec eslint src/features/auth src/auth.ts src/auth.config.ts src/proxy.ts`: passed.
 - `pnpm prisma:validate`: passed.
 - `pnpm build`: passed.
-- Production route smoke test: `/sign-up` returned 200; unauthenticated
-  `/dashboard` redirected to `/sign-in`.
+- Production route smoke tests: `/sign-up` returned 200, `/sign-in` returned
+  200, and unauthenticated `/dashboard` returned 307 with a redirect to
+  `/sign-in`.
+- Credentials actions now validate email and password server-side and return
+  safe action errors for unexpected sign-in, creation, and partial sign-in
+  failures instead of exposing exceptions to the form.
 - `pnpm lint` currently reports generated `.next/dev` JavaScript errors; linting
   application source directly passed.
 - Database-backed registration could not be exercised because the Docker

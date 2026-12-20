@@ -3,7 +3,7 @@
 import { Prisma } from "@prisma/client";
 import { signIn, signOut } from '@/src/auth';
 import { AuthError } from 'next-auth';
-import { signUpSchema, type SignInInput } from './schemas';
+import { credentialsSchema, signUpSchema, type SignInInput } from './schemas';
 import { createUser } from "../users/service";
 
 export async function signOutAction() {
@@ -14,8 +14,21 @@ export async function signInAction(
   _prevState: SignInInput,
   formData: FormData,
 ) {
+  const parsedInput = credentialsSchema.safeParse({
+    email: formData.get("email"),
+    password: formData.get("password"),
+  });
+
+  if (!parsedInput.success) {
+    return "Enter valid sign-in details.";
+  }
+
   try {
-    await signIn('credentials', formData);
+    await signIn("credentials", {
+      email: parsedInput.data.email,
+      password: parsedInput.data.password,
+      redirectTo: "/dashboard",
+    });
   } catch (error) {
     if (error instanceof AuthError) {
       switch (error.type) {
@@ -25,7 +38,8 @@ export async function signInAction(
           return 'Something went wrong.';
       }
     }
-    throw error;
+    console.error("Unexpected credentials sign-in failure", error);
+    return "Something went wrong. Please try again.";
   }
 }
 
@@ -56,7 +70,10 @@ export async function signUpAction(formData: FormData) {
           "We could not create an account with those details. If you already have an account, sign in.",
       };
     }
-    throw error;
+    console.error("Unexpected account creation failure");
+    return {
+      error: "We could not create your account. Please try again.",
+    };
   }
 
   try {
@@ -72,6 +89,10 @@ export async function signUpAction(formData: FormData) {
           "Your account was created, but we could not sign you in automatically. Please sign in.",
       };
     }
-    throw error;
+    console.error("Unexpected automatic sign-in failure after account creation");
+    return {
+      error:
+        "Your account was created, but we could not sign you in automatically. Please sign in.",
+    };
   }
 }

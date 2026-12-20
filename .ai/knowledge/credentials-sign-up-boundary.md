@@ -25,3 +25,12 @@ The sign-up action bypassed `createUser` and wrote the submitted password
 directly to Prisma. Credential verification correctly accepts only bcrypt
 hashes, so those new accounts could not sign in. Route registration through
 the shared user-creation service; never add plaintext fallback verification.
+
+## Hardening lesson (2026-12-20)
+
+Credentials Server Actions must validate the submitted email and password
+again on the server and must never accept arbitrary callback or redirect
+fields as an account-creation or sign-in contract. Sign-in should use a fixed
+dashboard destination, while sign-up should retain its fixed post-registration
+destination. Unexpected provider, persistence, and partial sign-in failures
+must return safe retry or sign-in guidance and log no submitted credentials.
