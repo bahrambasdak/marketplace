@@ -195,3 +195,6 @@ Log inventory mutation failures with a safe listing/update context. Never log su
 - `pnpm build`: passed; `/dashboard/inventory` was generated as a dynamic route.
 - Production route smoke test: unauthenticated `/dashboard/inventory` returned `307` and redirected to `/sign-in`.
 - Database-backed inventory update and cross-owner mutation tests remain unavailable because no test runner or database fixture is configured.
+- Vitest is now configured. Automated tests cover inventory stock/public-status
+  validation, unauthenticated and cross-owner update rejection, owned-listing
+  update data, and route revalidation calls.
