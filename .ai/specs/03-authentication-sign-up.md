@@ -166,6 +166,9 @@ record.
   application source directly passed.
 - Database-backed registration could not be exercised because the Docker
   daemon was unavailable. No automated test runner is configured.
+- Vitest is now configured. Automated tests cover sign-up and credential
+  validation boundaries plus sign-in/sign-up action rejection and
+  automatic-sign-in sequencing.
 
 ## Risks And Mitigations
 
