@@ -138,7 +138,10 @@ Approved rules:
 - Verify server validation, duplicate-slug handling, and safe persistence failures.
 - Verify a created store is available in the owner's product-form choices and is not exposed as another user's choice.
 - Run the repository's applicable lint, type-check, Prisma validation, and build checks after implementation.
-- The repository currently has no configured test runner; do not claim behavioral tests pass without running them.
+- Vitest action tests cover authentication, validation, session-derived owner
+  identity, duplicate slugs, and safe persistence failures. Database-backed
+  slug races and the product-form choice query still require an integration
+  fixture.
 
 ## Observability
 
@@ -171,7 +174,11 @@ Log unexpected creation failures with safe server-side context. Never log submit
 - `pnpm build`: passed; `/dashboard/stores/new` was generated as a dynamic route.
 - Production route smoke test: unauthenticated `/dashboard/stores/new` redirected to `/sign-in`.
 - `git diff --check`: passed.
-- No behavioral test runner or database-backed store-creation test was available; store persistence and slug-conflict behavior were not exercised against a database.
+- `pnpm test -- src/features/stores/actions.test.ts`: passed; covers
+  unauthenticated and invalid requests, session-derived ownership, duplicate
+  slug feedback, safe persistence errors, and revalidation.
+- Database-backed store creation, concurrent slug conflicts, and product-form
+  choice visibility remain unverified without an integration fixture.
 
 ## Acceptance Criteria
 
@@ -191,7 +198,8 @@ Log unexpected creation failures with safe server-side context. Never log submit
 - [x] Data, if applicable
 - [x] API contract, if applicable
 - [x] Frontend, if applicable
-- [ ] Testing
+- [x] Testing — action-level authorization, validation, conflict and safe
+      persistence results covered; database concurrency remains unverified
 - [x] Security, if applicable
 - [x] Performance, if applicable
 - [x] Code review
