@@ -161,7 +161,10 @@ The inventory page data is presentation-only and must not expose Prisma models o
 - Verify stock and active state update correctly and public catalog visibility follows `isActive`.
 - Run lint, type-check, Prisma validation, and build.
 
-The repository has no configured test runner; do not claim behavioral tests pass without adding it in a separately approved testing change.
+Vitest action and schema tests cover session checks, owned-listing queries,
+cross-owner update rejection, stock/status validation, and route revalidation.
+Browser interaction and live database behavior still require dedicated
+fixtures.
 
 ## Observability
 
@@ -194,7 +197,8 @@ Log inventory mutation failures with a safe listing/update context. Never log su
 - `pnpm prisma:validate`: passed; no schema migration was needed.
 - `pnpm build`: passed; `/dashboard/inventory` was generated as a dynamic route.
 - Production route smoke test: unauthenticated `/dashboard/inventory` returned `307` and redirected to `/sign-in`.
-- Database-backed inventory update and cross-owner mutation tests remain unavailable because no test runner or database fixture is configured.
-- Vitest is now configured. Automated tests cover inventory stock/public-status
-  validation, unauthenticated and cross-owner update rejection, owned-listing
-  update data, and route revalidation calls.
+- `pnpm test -- src/features/inventory/actions.test.ts src/features/inventory/schemas.test.ts`:
+  passed; covers authentication, owned-listing filtering, cross-owner rejection,
+  explicit status handling, validation, safe query failures, and revalidation.
+- Live database update and browser interaction checks remain unavailable
+  because no seeded inventory fixture is configured.

@@ -104,6 +104,7 @@ export function InventoryList({ listings }: InventoryListProps) {
             action={(formData) => handleSubmit(listing.id, formData)}
           >
             <input type="hidden" name="listingId" value={listing.id} />
+            <input type="hidden" name="isActive" value="false" />
             <div className="grid gap-2">
               <Label htmlFor={`stock-${listing.id}`}>Stock</Label>
               <Input

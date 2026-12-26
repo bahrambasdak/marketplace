@@ -8,6 +8,21 @@ import { auth } from "@/src/auth";
 import { prisma } from "@/src/lib/prisma";
 import { updateInventorySchema } from "./schemas";
 
+function readActiveStatus(formData: FormData): FormDataEntryValue | undefined {
+  const values = formData.getAll("isActive");
+  if (values.length === 1) {
+    return values[0];
+  }
+  if (
+    values.length === 2 &&
+    values.includes("false") &&
+    values.includes("true")
+  ) {
+    return "true";
+  }
+  return undefined;
+}
+
 export type InventoryListing = {
   id: string;
   title: string;
@@ -88,9 +103,7 @@ export async function updateInventory(formData: FormData): Promise<
   const parsedInput = updateInventorySchema.safeParse({
     listingId: formData.get("listingId"),
     stock: formData.get("stock"),
-    isActive: formData.getAll("isActive").includes("true")
-      ? "true"
-      : "false",
+    isActive: readActiveStatus(formData),
   });
 
   if (!parsedInput.success) {

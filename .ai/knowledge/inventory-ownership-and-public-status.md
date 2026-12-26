@@ -20,3 +20,8 @@ digits rather than using numeric coercion. Coercion can turn an empty string
 into zero, which would silently accept a missing inventory value. The inventory
 form also provides an accessible route loading state and safe handling for
 unexpected action failures.
+
+**Checkbox contract:** an unchecked HTML checkbox is omitted from `FormData`.
+Submit a hidden `"false"` value with the checkbox, and validate that the server
+receives either one explicit value or the expected hidden-false/checked-true
+pair. Do not interpret every malformed or missing value as inactive.
