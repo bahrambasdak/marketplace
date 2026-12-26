@@ -3,6 +3,7 @@
 import { Prisma } from "@prisma/client";
 import { signIn, signOut } from '@/src/auth';
 import { AuthError } from 'next-auth';
+import { redirect } from "next/navigation";
 import { credentialsSchema, signUpSchema, type SignInInput } from './schemas';
 import { createUser } from "../users/service";
 
@@ -24,11 +25,22 @@ export async function signInAction(
   }
 
   try {
-    await signIn("credentials", {
+    const redirectUrl = await signIn("credentials", {
       email: parsedInput.data.email,
       password: parsedInput.data.password,
+      redirect: false,
       redirectTo: "/dashboard",
     });
+
+    const responseUrl = new URL(
+      typeof redirectUrl === "string" ? redirectUrl : "/dashboard",
+      "http://localhost",
+    );
+    if (responseUrl.searchParams.get("error") === "CredentialsSignin") {
+      return "Invalid credentials.";
+    }
+
+    redirect("/dashboard");
   } catch (error) {
     if (error instanceof AuthError) {
       switch (error.type) {
@@ -77,11 +89,25 @@ export async function signUpAction(formData: FormData) {
   }
 
   try {
-    await signIn("credentials", {
+    const redirectUrl = await signIn("credentials", {
       email: parsedInput.data.email,
       password: parsedInput.data.password,
+      redirect: false,
       redirectTo: "/dashboard",
     });
+
+    const responseUrl = new URL(
+      typeof redirectUrl === "string" ? redirectUrl : "/dashboard",
+      "http://localhost",
+    );
+    if (responseUrl.searchParams.get("error")) {
+      return {
+        error:
+          "Your account was created, but we could not sign you in automatically. Please sign in.",
+      };
+    }
+
+    redirect("/dashboard");
   } catch (error) {
     if (error instanceof AuthError) {
       return {

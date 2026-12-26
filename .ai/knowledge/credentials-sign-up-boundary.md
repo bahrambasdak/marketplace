@@ -34,3 +34,12 @@ fields as an account-creation or sign-in contract. Sign-in should use a fixed
 dashboard destination, while sign-up should retain its fixed post-registration
 destination. Unexpected provider, persistence, and partial sign-in failures
 must return safe retry or sign-in guidance and log no submitted credentials.
+
+## Redirect hardening lesson (2026-12-26)
+
+Credentials sign-in should call Auth.js with `redirect: false`, inspect its
+response for a credentials failure, and only then perform one explicit fixed
+redirect to `/dashboard`. This prevents provider control-flow or redirect
+exceptions from being converted into misleading server-action results and
+preserves the partial-success boundary when account creation succeeded but
+automatic sign-in did not.

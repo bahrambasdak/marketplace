@@ -169,6 +169,8 @@ record.
 - Vitest is now configured. Automated tests cover sign-up and credential
   validation boundaries plus sign-in/sign-up action rejection and
   automatic-sign-in sequencing.
+- Credentials sign-in now disables Auth.js automatic redirect, checks provider
+  failure responses, and performs the fixed `/dashboard` redirect explicitly.
 
 ## Risks And Mitigations
 
