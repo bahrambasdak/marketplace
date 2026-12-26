@@ -17,3 +17,10 @@ Do not add an index without evidence from the actual query workload.
 **Practical takeaway:** verify request-time routes in the production build
 summary, and keep public visibility rules in the query rather than presentation
 code.
+
+## Public query regression coverage (2026-12-26)
+
+The listing query can be tested independently from the page by mocking the
+Prisma boundary and asserting its active filter, stable order, and result cap.
+Keep the page-level error and responsive rendering checks separate; data-access
+tests do not prove browser behavior or a live database's query semantics.

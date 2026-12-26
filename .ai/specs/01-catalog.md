@@ -179,9 +179,10 @@ presentation-oriented DTO with string/number/nullable primitive values only.
 - Verify each card maps the correct store and variant to its listing.
 - Verify empty and database-failure states do not expose internal errors.
 - Verify RTL responsive layout, image fallback, and readable IRR price output.
-- The repository does not currently have a configured test runner; do not add
-  test tooling as part of this slice. Run lint, type-check, and production
-  build, and document the lack of automated behavior tests.
+- Vitest data-access tests cover active filtering, result bounds and ordering,
+  DTO mapping, zero-stock listings, image URL safety, empty results, and
+  database-error propagation. Rendered-page, RTL, and live-database behavior
+  still require browser and integration fixtures.
 
 ## Observability
 
@@ -227,7 +228,9 @@ visitors. No new telemetry is required.
 - [x] Data — existing schema is sufficient; no migration.
 - [x] API contract — not applicable.
 - [x] Frontend — accessible empty/loading states and responsive layout implemented.
-- [x] Testing — TypeScript/build/source lint passed; browser checked empty state and mobile overflow. No test runner or seeded listing fixtures are configured.
+- [x] Testing — data-access tests cover query and DTO boundaries; prior browser
+      checks covered the empty state and mobile overflow. Live database and
+      automated rendered-page checks remain outstanding.
 - [x] Security — public DTO is limited to listing card fields; server query filters active listings.
 - [x] Performance — bounded query; no unmeasured index.
 - [x] Code review — implementation and public visibility boundary reviewed.
