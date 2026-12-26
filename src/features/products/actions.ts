@@ -9,6 +9,18 @@ import { auth } from "@/src/auth";
 import { prisma } from "@/src/lib/prisma";
 import { createProductSchema } from "./schemas";
 
+function readFormNumber(
+  formData: FormData,
+  field: "quantity" | "stock",
+): number | undefined {
+  const value = formData.get(field);
+  if (typeof value !== "string" || value.trim() === "") {
+    return undefined;
+  }
+
+  return Number(value);
+}
+
 export async function getProductFormChoices() {
   const session = await auth();
   if (!session?.user?.email) {
@@ -56,9 +68,9 @@ export async function createProduct(formData: FormData) {
     imageUrl: formData.get("imageUrl"),
     imageAltText: formData.get("imageAltText"),
     price: formData.get("price"),
-    quantity: Number(formData.get("quantity")),
-    stock: Number(formData.get("stock")),
-    isActive: formData.get("isActive") === "true" ? "true" : "false",
+    quantity: readFormNumber(formData, "quantity"),
+    stock: readFormNumber(formData, "stock"),
+    isActive: formData.get("isActive"),
   });
 
   if (!parsedInput.success) {

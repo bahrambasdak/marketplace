@@ -15,3 +15,12 @@ of React Hook Form and HTML controls.
 
 **Practical takeaway:** keep ownership and validation on the server, and keep
 multi-model writes atomic even when the first implementation has only one UI.
+
+## FormData validation lesson (2026-12-26)
+
+`FormData.get()` returns `null` for missing fields. Converting that value with
+`Number()` silently produces `0`, which can satisfy a non-negative inventory
+rule; treating every value except `"true"` as `"false"` similarly turns a
+missing or malformed active flag into valid input. Preserve missing values as
+invalid and let the server schema validate enum inputs rather than assigning
+defaults at the transport boundary.

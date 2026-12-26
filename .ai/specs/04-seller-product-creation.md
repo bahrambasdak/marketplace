@@ -161,7 +161,9 @@ It returns `{ ok: true, slug }` or `{ ok: false, error }`.
 - Verify transaction creates all expected records together.
 - Verify no store or category choice from another owner is exposed.
 - Run lint, type-check, Prisma validation, and build.
-- No test runner is currently configured; do not claim behavioral tests pass.
+- Vitest action tests cover invalid FormData, owned-store enforcement, creation
+  orchestration, and route revalidation. Database-backed transaction rollback
+  and choice-query behavior still require an integration fixture.
 
 ## Observability
 
@@ -174,7 +176,11 @@ Log mutation failures with a safe server-side context and never expose database 
 - `pnpm prisma:validate`: passed.
 - `pnpm build`: passed; `/dashboard/products/new` generated as a dynamic route.
 - `pnpm lint`: failed on generated `.next/build` JavaScript under the existing repository-wide lint configuration. No application-source lint errors were reported.
-- Database-backed creation and browser smoke tests remain unavailable because no test runner or seed/store fixture is configured.
+- Database-backed creation and browser smoke tests remain unavailable because
+  no seed/store fixture is configured.
+- `pnpm test -- src/features/products/actions.test.ts`: passed; covers
+  malformed required fields, foreign-store rejection, creation orchestration,
+  and catalog/dashboard revalidation. It does not verify database rollback.
 
 ## Risks And Mitigations
 
@@ -205,7 +211,8 @@ Log mutation failures with a safe server-side context and never expose database 
 - [x] Data model reviewed; no migration
 - [x] API contract
 - [x] Frontend
-- [ ] Testing — no test runner configured; static and build checks passed
+- [x] Testing — action validation, ownership, transaction orchestration, and
+      revalidation covered; database rollback remains unverified
 - [x] Security
 - [x] Performance
 - [x] Code review
